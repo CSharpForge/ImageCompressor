@@ -56,10 +56,36 @@ namespace LoselessImageCompression
                 outputChosenByUser = true;
             }
 
-            splitContainer.Panel1MinSize = 320;
-            splitContainer.Panel2MinSize = 200;
+            FitToScreen();
+            ScaleListAndSplit();
             ResizeFileColumn();
             UpdateUi();
+        }
+
+        /// <summary>At a large display scale the window could open taller than the screen.</summary>
+        private void FitToScreen()
+        {
+            Size area = Screen.FromControl(this).WorkingArea.Size;
+            MinimumSize = new Size(Math.Min(MinimumSize.Width, area.Width), Math.Min(MinimumSize.Height, area.Height));
+            if (Width > area.Width || Height > area.Height)
+            {
+                Size = new Size(Math.Min(Width, area.Width), Math.Min(Height, area.Height));
+                CenterToScreen();
+            }
+        }
+
+        /// <summary>Windows Forms doesn't scale list columns or the split, so do it here.</summary>
+        private void ScaleListAndSplit()
+        {
+            float scale = CurrentAutoScaleDimensions.Width / 96f;
+            foreach (ColumnHeader column in listFiles.Columns)
+            {
+                column.Width = (int)Math.Round(column.Width * scale);
+            }
+
+            splitContainer.SplitterDistance = (int)Math.Round(splitContainer.SplitterDistance * scale);
+            splitContainer.Panel1MinSize = (int)Math.Round(320 * scale);
+            splitContainer.Panel2MinSize = (int)Math.Round(200 * scale);
         }
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
