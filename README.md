@@ -20,7 +20,7 @@ instead.
 - Runs in the background with real progress and a Cancel button (Esc)
 - Photos are turned the right way up using their EXIF orientation; transparent areas become white
 - Remembers your quality and output folder between runs
-- Per-monitor high-DPI support, keyboard shortcuts (Ctrl+O to add files, Delete to remove,
+- Sharp on high-DPI screens, keyboard shortcuts (Ctrl+O to add files, Delete to remove,
   Alt + underlined letter for buttons) and screen reader names on the main controls
 
 Note: the compressed copy doesn't keep the original's metadata (camera details, GPS location).
@@ -47,15 +47,17 @@ app as a downloadable artifact on the run's page.
 
 ## Releases
 
-Prebuilt binaries are published on the [Releases](../../releases) page. A new release is
-built and published automatically whenever a tag matching `v*.*.*` (e.g. `v1.0.0`) is
-pushed, via the workflow in `.github/workflows/release.yml`.
+Releases make themselves. Every push to `main` that changes the app (not just documents or
+workflows) is built, gets the next version number (`1.0.0` becomes `1.0.1`) and is published on
+the [Releases](../../releases) page by `.github/workflows/release.yml`. If something fails,
+nothing is released. For a bigger step (`1.1.0` or `2.0.0`), run the Release workflow by hand from
+the Actions tab and pick `minor` or `major`.
 
 ## Microsoft Store
 
 `.github/workflows/store.yml` packages the app as an MSIX and sends it to the Microsoft Store
 with Microsoft's [Store Developer CLI](https://learn.microsoft.com/windows/apps/publish/msstore-dev-cli/github-actions).
-Pushing a version tag (`v1.2.3`) publishes version `1.2.3.0` and sends it for certification.
+Every new release is packaged (`1.2.3` as `1.2.3.0`) and sent for certification.
 You can also run it by hand from the Actions tab, which by default leaves the submission as a
 draft in Partner Center. It does nothing until `STORE_IDENTITY_NAME` is set, and with the identity
 variables set but no `STORE_PRODUCT_ID` it only builds the package and keeps it on the run's page.
