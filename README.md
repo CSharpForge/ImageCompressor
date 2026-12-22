@@ -1,4 +1,4 @@
-# ImageCompressor
+# CSharpForge Image Compressor
 
 A small Windows desktop app (WinForms, .NET Framework 4.8) for batch-compressing images.
 
@@ -80,8 +80,8 @@ The package isn't signed here: the Store signs MSIX packages itself.
    - `STORE_PUBLISHER`: Package/Identity/Publisher (starts with `CN=`)
    - `STORE_PUBLISHER_DISPLAY_NAME`: Package/Properties/PublisherDisplayName
    - `STORE_DISPLAY_NAME`: the app name you reserved in Partner Center
-   - `STORE_ARCH` (optional): `x64` by default; set it to match your current Store package if
-     that one is `x86` or `neutral`
+   - `STORE_ARCH` (optional): `x86,x64` by default, packed as an `.msixbundle`. Keep at least two:
+     the live app is a bundle, and the Store then only accepts bundles
 4. **Turn on GitHub Actions** for this repository if it's off.
 
 Microsoft only lets an app be updated this way once it's live in the Store. For a brand-new app,
@@ -95,3 +95,7 @@ first Partner Center submission. After that one is live, add `STORE_PRODUCT_ID`.
   part of `0` (the workflow makes `v1.2.3` into `1.2.3.0`).
 - The Store's automated publishing works for free apps only.
 - Store listing text and screenshots stay as they are in Partner Center; only the package changes.
+
+## Privacy
+
+The app works entirely on your PC and sends nothing over the internet. See the [privacy policy](PRIVACY.md).

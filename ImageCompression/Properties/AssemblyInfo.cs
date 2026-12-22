@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("LoselessImageCompression")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyTitle("CSharpForge Image Compressor")]
+[assembly: AssemblyDescription("Batch-compress images into smaller JPEG copies.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("LoselessImageCompression")]
-[assembly: AssemblyCopyright("Copyright ©  2022")]
+[assembly: AssemblyCompany("CSharpForge")]
+[assembly: AssemblyProduct("CSharpForge Image Compressor")]
+[assembly: AssemblyCopyright("Copyright © 2022-2026 CSharpForge")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

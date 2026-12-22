@@ -68,7 +68,7 @@ namespace LoselessImageCompression
             {
                 var answer = MessageBox.Show(this,
                     "Images are still being compressed. Stop after the current image and close?",
-                    "Image Compressor", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+                    "CSharpForge Image Compressor", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
                 e.Cancel = true;
                 if (answer == DialogResult.Yes)
                 {
