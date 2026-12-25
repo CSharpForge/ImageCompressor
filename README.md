@@ -8,6 +8,13 @@ existing files are never overwritten: if a name is taken, ` (2)`, ` (3)` and so 
 the compressed copy would be larger than the original, the original is copied through unchanged
 instead.
 
+<a href="https://apps.microsoft.com/detail/9N64GR06588V">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20light.svg">
+    <img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get CSharpForge Image Compressor from Microsoft" width="200">
+  </picture>
+</a>
+
 ## Features
 
 - Drag and drop images or folders (subfolders included), or use Add files / Add folder
